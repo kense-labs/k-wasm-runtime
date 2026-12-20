@@ -12,5 +12,8 @@ fn main() {
 
     let oom = wasm_runtime::instantiate(cfg, 0, 0, 16);
     assert(!oom.ok && oom.rc == 3);
+    assert(wasm_runtime::runtime_diagnostic(99) == "module memory pages exceed engine limit");
+    let e1 = wasm_runtime::instantiate(cfg, -1, 0, 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
