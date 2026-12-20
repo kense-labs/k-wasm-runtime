@@ -1,0 +1,8 @@
+{
+  "scope": "嵌入式 WASM 执行引擎实例化器，检查导入满足度、线性内存页上限与初始燃料预算。",
+  "domain": "需求导入数、提供导入数、内存页数与预算上限共 48 组实例化验证。",
+  "mutant": [
+    "    if provided_imports < req_imports {",
+    "    if provided_imports <= req_imports {"
+  ]
+}
