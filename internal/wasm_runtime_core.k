@@ -1,4 +1,4 @@
-namespace core;
+namespace wasm_runtime_core;
 
 import std;
 

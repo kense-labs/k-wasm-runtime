@@ -1,7 +1,7 @@
 namespace wasm_runtime;
 
 import std;
-import .internal.core;
+import .internal.wasm_runtime_core;
 
 struct EngineConfig {
     max_pages:    i64 = 16,
@@ -30,7 +30,7 @@ fn instantiate(cfg: const EngineConfig&, req_imports: i64, provided_imports: i64
     if provided_imports < req_imports {
         return Instance { ok: false, rc: 2, .. };
     }
-    if !core::pages_within(mem_pages, cfg.max_pages) {
+    if !wasm_runtime_core::pages_within(mem_pages, cfg.max_pages) {
         return Instance { ok: false, rc: 3, .. };
     }
     return Instance { ok: true, rc: 0, pages: mem_pages, fuel_left: cfg.initial_fuel, started: true };
