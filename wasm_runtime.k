@@ -16,14 +16,14 @@ struct Instance {
     started:   bool = false,
 }
 
-fn runtime_diagnostic(rc: i64) -> const u8[:] {
+inline fn runtime_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid module limits or fuel config"; }
     if rc == 2 { return "missing required host imports"; }
     return "module memory pages exceed engine limit";
 }
 
-fn instantiate(cfg: const EngineConfig&, req_imports: i64, provided_imports: i64, mem_pages: i64) -> Instance {
+inline fn instantiate(cfg: const EngineConfig&, req_imports: i64, provided_imports: i64, mem_pages: i64) -> Instance {
     if cfg.max_pages <= 0 || cfg.initial_fuel <= 0 || req_imports < 0 || provided_imports < 0 || mem_pages < 0 {
         return Instance { ok: false, rc: 1, .. };
     }
